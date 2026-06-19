@@ -22,6 +22,11 @@
             position: relative;
         }
 
+        /* Force Uppercase visual display and styling on text input elements */
+        input[type="text"] {
+            text-transform: uppercase;
+        }
+
         input, select {
             border: 1px solid #e2e8f0;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -37,17 +42,17 @@
         /* Modern dropdown styling to guarantee visual consistency on iPads & Android */
         select {
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-            background-position: right 0.75rem center;
+            background-position: right 0.5rem center;
             background-repeat: no-repeat;
-            background-size: 1.25rem 1.25rem;
-            padding-right: 2.25rem !important;
+            background-size: 1rem 1.25rem;
+            padding-right: 1.75rem !important;
             -webkit-appearance: none;
             -moz-appearance: none;
             appearance: none;
         }
 
         .header-formula {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             color: #94a3b8;
             display: block;
             text-transform: none;
@@ -89,9 +94,10 @@
         }
     </style>
 </head>
-<body class="py-6 sm:py-10 px-2 sm:px-4 md:px-6">
+<body class="py-4 sm:py-8 px-2 sm:px-4 md:px-6">
 
-    <div class="max-w-7xl mx-auto">
+    <!-- Expanded maximum container layout to 1440px to capture maximum screen margin space -->
+    <div class="max-w-[1440px] mx-auto">
         <!-- Top Navigation -->
         <div class="no-print flex flex-col md:flex-row justify-end items-center mb-6 sm:mb-8 gap-4 bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100">
             <div class="flex flex-wrap items-center justify-center gap-3 w-full md:w-auto">
@@ -115,11 +121,11 @@
         <div id="quotation-area" class="quotation-card rounded-2xl sm:rounded-[2.5rem] overflow-hidden">
             
             <!-- Header (More Compact & Space-Saving Design) -->
-            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-5 px-6 sm:px-10 md:px-14 border-b border-slate-950">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-4 px-4 sm:px-8 md:px-10 border-b border-slate-950">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div>
                         <div class="flex items-baseline gap-2.5">
-                            <h2 class="text-2xl sm:text-3xl font-extrabold italic tracking-tighter">QUOTATION</h2>
+                            <h2 class="text-xl sm:text-2xl font-extrabold italic tracking-tighter">QUOTATION</h2>
                             <p class="text-slate-400 font-bold tracking-widest text-[9px] uppercase hidden sm:block">Garment & Bespoke Solutions</p>
                         </div>
                         <p class="text-slate-400 font-bold tracking-widest text-[9px] uppercase sm:hidden">Garment & Bespoke Solutions</p>
@@ -136,52 +142,46 @@
             </div>
 
             <!-- Customer Details Panel (Light Theme Highlight - Slimmer) -->
-            <div class="bg-slate-50/80 border-b border-slate-100 p-5 sm:p-6 md:px-14">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+            <div class="bg-slate-50/80 border-b border-slate-100 p-4 sm:p-5 md:px-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     <div>
                         <div class="flex flex-col">
-                            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Customer Name</label>
-                            <input type="text" id="customerName" placeholder="Enter Full Name" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-4 h-11 w-full focus:bg-white placeholder-slate-400 font-semibold text-sm shadow-sm">
+                            <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Customer Name</label>
+                            <input type="text" id="customerName" placeholder="ENTER FULL NAME" oninput="this.value = this.value.toUpperCase()" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full focus:bg-white placeholder-slate-400 font-semibold text-xs sm:text-sm shadow-sm">
                         </div>
                     </div>
                     <div>
                         <div class="flex flex-col">
-                            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Phone Number</label>
-                            <input type="text" id="phoneNumber" placeholder="+91 00000 00000" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-4 h-11 w-full focus:bg-white placeholder-slate-400 font-semibold text-sm shadow-sm">
+                            <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Phone Number</label>
+                            <input type="text" id="phoneNumber" placeholder="+91 00000 00000" oninput="this.value = this.value.toUpperCase()" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full focus:bg-white placeholder-slate-400 font-semibold text-xs sm:text-sm shadow-sm">
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Table -->
-            <div class="p-4 sm:p-8 md:p-14">
-                
-                <!-- Horizontal Swipe Alert for iPad and mobile screens -->
-                <div class="no-print xl:hidden text-center text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center justify-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 animate-pulse text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                    Swipe horizontally to see all columns
-                </div>
-
+            <!-- Table Block (Compact & Fitted Horizontally) -->
+            <div class="p-3 sm:p-5 md:p-8">
                 <div class="overflow-x-auto rounded-xl border border-slate-100">
-                    <table class="w-full text-left border-collapse min-w-[1100px]">
+                    <!-- Adjusted Table layout to fixed widths to prevent scrolling and handle columns safely -->
+                    <table class="w-full text-left border-collapse table-fixed min-w-[950px] lg:min-w-0">
                         <thead>
-                            <tr class="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 whitespace-nowrap bg-slate-50/50">
-                                <th class="py-4 px-2 w-12 text-center">S.No</th>
-                                <th class="py-4 px-2 w-56">Product Type</th>
-                                <th class="py-4 px-2">Fabric Code</th>
-                                <th class="py-4 px-2 text-right">Price / mtr</th>
-                                <th class="py-4 px-2 text-right">Consumption</th>
-                                <th class="py-4 px-4 text-right bg-slate-50 rounded-t-xl">
+                            <tr class="text-[9px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 whitespace-nowrap bg-slate-50/50">
+                                <th class="py-3 px-1.5 w-[4%] text-center">S.No</th>
+                                <th class="py-3 px-1.5 w-[20%]">Product Type</th>
+                                <th class="py-3 px-1.5 w-[11%]">Fabric Code</th>
+                                <th class="py-3 px-1.5 w-[9%] text-right">Price / mtr</th>
+                                <th class="py-3 px-1.5 w-[9%] text-right">Consumption</th>
+                                <th class="py-3 px-3 w-[12%] text-right bg-slate-50 rounded-t-xl">
                                     Fabric Total
                                     <span class="header-formula italic">(Price × Cons.)</span>
                                 </th>
-                                <th class="py-4 px-2 text-right">Tailoring</th>
-                                <th class="py-4 px-4 text-right bg-indigo-50/30 rounded-t-xl">
+                                <th class="py-3 px-1.5 w-[10%] text-right">Tailoring</th>
+                                <th class="py-3 px-3 w-[12%] text-right bg-indigo-50/30 rounded-t-xl">
                                     Garment Total
-                                    <span class="header-formula italic text-indigo-300">(Fabric + Tailoring)</span>
+                                    <span class="header-formula italic text-indigo-300">(Fabric + Tailor)</span>
                                 </th>
-                                <th class="py-4 px-2 text-center">Fabric Option</th>
-                                <th class="py-4 px-2 text-center action-col no-print"></th>
+                                <th class="py-3 px-1.5 w-[10%] text-center">Fabric Option</th>
+                                <th class="py-3 px-1.5 w-[3%] text-center action-col no-print"></th>
                             </tr>
                         </thead>
                         <tbody id="quotationTableBody">
@@ -190,31 +190,31 @@
                     </table>
                 </div>
 
-                <div class="no-print mt-6 flex justify-between items-center">
-                    <button onclick="addRow()" class="flex items-center px-6 py-3 bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200 transition font-black text-xs uppercase tracking-widest">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
+                <div class="no-print mt-5 flex justify-between items-center">
+                    <button onclick="addRow()" class="flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition font-black text-[10px] uppercase tracking-widest">
+                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
                         Add New Item
                     </button>
                 </div>
 
                 <!-- Totals -->
-                <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="summary-box bg-slate-50 border border-slate-100 p-6 sm:p-8 rounded-[2rem]">
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Total Fabric Cost</p>
-                        <h3 id="totalFabricCost" class="text-2xl sm:text-3xl font-black text-slate-900">₹ 0.00</h3>
-                        <p class="text-[10px] text-slate-400 mt-2 font-bold italic">Sum of all Fabric totals</p>
+                <div class="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="summary-box bg-slate-50 border border-slate-100 p-5 sm:p-6 rounded-2xl">
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Total Fabric Cost</p>
+                        <h3 id="totalFabricCost" class="text-xl sm:text-2xl font-black text-slate-900">₹ 0.00</h3>
+                        <p class="text-[9px] text-slate-400 mt-1.5 font-bold italic">Sum of all Fabric totals</p>
                     </div>
 
-                    <div class="summary-box bg-indigo-50 border border-indigo-100 p-6 sm:p-8 rounded-[2rem]">
-                        <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-2">Total Tailoring Cost</p>
-                        <h3 id="totalTailoringCost" class="text-2xl sm:text-3xl font-black text-indigo-900">₹ 0.00</h3>
-                        <p class="text-[10px] text-indigo-300 mt-2 font-bold italic">Sum of all Tailoring charges</p>
+                    <div class="summary-box bg-indigo-50 border border-indigo-100 p-5 sm:p-6 rounded-2xl">
+                        <p class="text-[9px] font-black text-indigo-400 uppercase tracking-widest mb-1.5">Total Tailoring Cost</p>
+                        <h3 id="totalTailoringCost" class="text-xl sm:text-2xl font-black text-indigo-900">₹ 0.00</h3>
+                        <p class="text-[9px] text-indigo-300 mt-1.5 font-bold italic">Sum of all Tailoring charges</p>
                     </div>
 
-                    <div class="summary-box bg-slate-900 p-6 sm:p-8 rounded-[2rem] shadow-2xl shadow-slate-200 sm:col-span-2 lg:col-span-1">
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Grand Total</p>
-                        <h3 id="grandTotal" class="text-2xl sm:text-3xl font-black text-white">₹ 0.00</h3>
-                        <p class="text-[10px] text-indigo-400 mt-2 font-bold italic">Fabric Sum + Tailoring Sum</p>
+                    <div class="summary-box bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-xl shadow-slate-200 sm:col-span-2 lg:col-span-1">
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Grand Total</p>
+                        <h3 id="grandTotal" class="text-xl sm:text-2xl font-black text-white">₹ 0.00</h3>
+                        <p class="text-[9px] text-indigo-400 mt-1.5 font-bold italic">Fabric Sum + Tailoring Sum</p>
                     </div>
                 </div>
             </div>
@@ -225,11 +225,23 @@
         </div>
     </div>
 
+    <!-- Custom Modal for Clear Confirmation (Replacing browser confirm blocks safely) -->
+    <div id="clearConfirmModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-all duration-300 border border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Clear All Data?</h3>
+            <p class="text-slate-500 text-sm mb-6">Are you sure you want to reset all customer details and rows? This action cannot be undone.</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeClearModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold text-sm transition">Cancel</button>
+                <button onclick="confirmClearAll()" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-bold text-sm transition shadow-lg shadow-rose-100">Clear Everything</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const tbody = document.getElementById("quotationTableBody");
         let rowCounter = 0;
 
-        // Structured Product price catalog loaded from the image provided
+        // Structured Product price catalog loaded from image: 6073186569931133395.jpg
         const productPrices = {
             "Suit Regular": 12000,
             "Suit 3pc Regular": 14500,
@@ -292,52 +304,52 @@
             tr.className = "border-b border-slate-50 group hover:bg-slate-50/50 transition";
             
             tr.innerHTML = `
-                <td class="py-6 px-2 text-center text-xs font-black text-slate-300 s-no"></td>
-                <td class="py-4 px-2">
-                    <select id="select-${rowCounter}" class="productSelect w-full px-3 py-2 rounded-lg text-sm font-semibold bg-white h-[42px]" onchange="onProductSelectChange(${rowCounter}, this)">
+                <td class="py-4 px-1.5 text-center text-xs font-black text-slate-300 s-no"></td>
+                <td class="py-2.5 px-1.5">
+                    <select id="select-${rowCounter}" class="productSelect w-full px-2 py-1.5 rounded-lg text-xs font-semibold bg-white h-[38px]" onchange="onProductSelectChange(${rowCounter}, this)">
                         ${generateProductOptions()}
                     </select>
                 </td>
-                <td class="py-4 px-2">
-                    <input type="text" placeholder="Fabric Code" class="w-full px-3 py-2 rounded-lg text-sm font-bold uppercase text-slate-600 bg-slate-100 border-transparent h-[42px]">
+                <td class="py-2.5 px-1.5">
+                    <input type="text" placeholder="Code" oninput="this.value = this.value.toUpperCase()" class="w-full px-2 py-1.5 rounded-lg text-xs font-bold uppercase text-slate-600 bg-slate-100 border-transparent h-[38px]">
                 </td>
-                <td class="py-4 px-2">
-                    <input type="number" value="0" step="0.01" class="fabricPrice w-full px-3 py-2 rounded-lg text-sm font-bold text-right h-[42px]" oninput="calculateRow(${rowCounter})">
+                <td class="py-2.5 px-1.5">
+                    <input type="number" step="0.01" placeholder="0.00" class="fabricPrice w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
                 </td>
-                <td class="py-4 px-2">
-                    <input type="number" value="0" step="0.01" class="fabricConsumption w-full px-3 py-2 rounded-lg text-sm font-bold text-right h-[42px]" oninput="calculateRow(${rowCounter})">
+                <td class="py-2.5 px-1.5">
+                    <input type="number" step="0.01" placeholder="0.00" class="fabricConsumption w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
                 </td>
-                <td class="py-4 px-4 text-right bg-slate-50/30">
-                    <span class="fabricTotal text-sm font-black text-slate-700">₹ 0.00</span>
+                <td class="py-4 px-3 text-right bg-slate-50/30">
+                    <span class="fabricTotal text-xs font-black text-slate-700">₹ 0.00</span>
                 </td>
-                <td class="py-4 px-2 text-right">
-                    <input type="number" value="0" step="0.01" class="tailoringCost w-full px-3 py-2 rounded-lg text-sm font-bold text-right h-[42px]" oninput="calculateRow(${rowCounter})">
+                <td class="py-2.5 px-1.5">
+                    <input type="number" step="0.01" placeholder="0.00" class="tailoringCost w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
                 </td>
-                <td class="py-4 px-4 text-right bg-indigo-50/20">
-                    <span class="garmentTotal text-sm font-black text-indigo-700">₹ 0.00</span>
+                <td class="py-4 px-3 text-right bg-indigo-50/20">
+                    <span class="garmentTotal text-xs font-black text-indigo-700">₹ 0.00</span>
                 </td>
-                <td class="py-4 px-2 text-center whitespace-nowrap">
-                    <div class="segmented-control inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200/50">
+                <td class="py-2.5 px-1.5 text-center">
+                    <div class="segmented-control inline-flex rounded-md p-0.5 bg-slate-100 border border-slate-200/50">
                         <label class="cursor-pointer">
                             <input type="radio" name="fabricOption-${rowCounter}" value="same" class="sr-only peer" onchange="updateFabricStyle(${rowCounter}, 'same')">
-                            <span class="px-2.5 py-1.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-white peer-checked:text-indigo-600 peer-checked:shadow-sm transition block">
+                            <span class="px-2 py-1 rounded text-[9px] font-extrabold uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-white peer-checked:text-indigo-600 peer-checked:shadow-sm transition block">
                                 Same
                             </span>
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="fabricOption-${rowCounter}" value="reverse" class="sr-only peer" onchange="updateFabricStyle(${rowCounter}, 'reverse')">
-                            <span class="px-2.5 py-1.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-white peer-checked:text-indigo-600 peer-checked:shadow-sm transition block">
-                                Reverse
+                            <span class="px-2 py-1 rounded text-[9px] font-extrabold uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-white peer-checked:text-indigo-600 peer-checked:shadow-sm transition block">
+                                Rev
                             </span>
                         </label>
                     </div>
                     <!-- Printable display of the choice -->
-                    <div id="print-style-${rowCounter}" class="print-badge hidden text-center text-xs font-black uppercase text-indigo-600 tracking-wider">
+                    <div id="print-style-${rowCounter}" class="print-badge hidden text-center text-[10px] font-black uppercase text-indigo-600 tracking-wider">
                         -
                     </div>
                 </td>
-                <td class="py-4 px-2 text-center action-col no-print">
-                    <button onclick="deleteRow(${rowCounter})" class="p-2 text-slate-300 hover:text-rose-500 transition">
+                <td class="py-4 px-1.5 text-center action-col no-print">
+                    <button onclick="deleteRow(${rowCounter})" class="p-1 text-slate-300 hover:text-rose-500 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 </td>
@@ -354,8 +366,8 @@
             const row = document.getElementById(`row-${id}`);
             const tailoringInput = row.querySelector(".tailoringCost");
             
-            // Set tailoring cost from the price dictionary
-            tailoringInput.value = defaultCharge;
+            // Set tailoring cost from the price dictionary (empty string if 0, else actual value)
+            tailoringInput.value = defaultCharge > 0 ? defaultCharge : "";
             
             // Trigger recalculation
             calculateRow(id);
@@ -421,7 +433,7 @@
                     i.checked = false;
                     return;
                 }
-                i.value = i.type === 'number' ? 0 : '';
+                i.value = '';
             });
 
             // Reset dropdown select to default placeholder
@@ -439,8 +451,52 @@
             });
         }
 
+        function hasUnsavedData() {
+            const customerName = document.getElementById("customerName").value.trim();
+            const phoneNumber = document.getElementById("phoneNumber").value.trim();
+            if (customerName !== "" || phoneNumber !== "") {
+                return true;
+            }
+            let hasRowData = false;
+            document.querySelectorAll("#quotationTableBody tr").forEach(row => {
+                const selectElement = row.querySelector(".productSelect");
+                const selectVal = selectElement ? selectElement.value : "";
+                const code = row.querySelector("input[placeholder='Fabric Code']")?.value || "";
+                const price = parseFloat(row.querySelector(".fabricPrice")?.value) || 0;
+                const consumption = parseFloat(row.querySelector(".fabricConsumption")?.value) || 0;
+                const tailoring = parseFloat(row.querySelector(".tailoringCost")?.value) || 0;
+
+                if (selectVal !== "" || code !== "" || price > 0 || consumption > 0 || tailoring > 0) {
+                    hasRowData = true;
+                }
+            });
+            return hasRowData;
+        }
+
+        // Standard browser system warning for unsaved state (Refresh prevention lock)
+        window.addEventListener('beforeunload', function (e) {
+            if (hasUnsavedData()) {
+                e.preventDefault();
+                e.returnValue = ''; 
+            }
+        });
+
+        // Triggering the custom confirmation modal (replacing browser confirm blocks)
         function clearAllData() {
-            if(!confirm("Are you sure you want to clear all data?")) return;
+            const modal = document.getElementById("clearConfirmModal");
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            modal.querySelector("div").classList.remove("scale-95");
+            modal.querySelector("div").classList.add("scale-100");
+        }
+
+        function closeClearModal() {
+            const modal = document.getElementById("clearConfirmModal");
+            modal.classList.add("opacity-0", "pointer-events-none");
+            modal.querySelector("div").classList.remove("scale-100");
+            modal.querySelector("div").classList.add("scale-95");
+        }
+
+        function confirmClearAll() {
             document.getElementById("customerName").value = "";
             document.getElementById("phoneNumber").value = "";
             tbody.innerHTML = "";
@@ -448,6 +504,7 @@
             addRow();
             addRow();
             calculateGrandTotals();
+            closeClearModal();
         }
 
         async function exportAsImage() {
@@ -532,11 +589,11 @@
                             let valStr = val;
                             // Format numeric values for display beautifully
                             if (inp.classList.contains('fabricPrice')) {
-                                valStr = `₹ ${parseFloat(val || 0).toFixed(2)}`;
+                                valStr = val ? `₹ ${parseFloat(val).toFixed(2)}` : '';
                             } else if (inp.classList.contains('tailoringCost')) {
-                                valStr = `₹ ${parseFloat(val || 0).toFixed(2)}`;
+                                valStr = val ? `₹ ${parseFloat(val).toFixed(2)}` : '';
                             } else if (inp.classList.contains('fabricConsumption')) {
-                                valStr = parseFloat(val || 0).toFixed(2);
+                                valStr = val ? parseFloat(val).toFixed(2) : '';
                             }
 
                             wrapper.className = `w-full px-3 py-2 rounded-lg text-sm font-bold bg-white border border-slate-200 min-h-[42px] flex items-center text-slate-900 ${alignClass}`;

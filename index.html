@@ -6,6 +6,8 @@
     <title>Professional Fabric Quotation System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Add SortableJS for robust touch-friendly drag and drop -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
         
@@ -65,6 +67,16 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        .drag-handle {
+            cursor: grab;
+            user-select: none;
+            touch-action: none; /* Prevents screen scrolling while dragging on touch devices */
+        }
+        
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
         @media print {
             body { background: white; padding: 0; }
             .no-print { display: none !important; }
@@ -81,7 +93,7 @@
             .print-badge {
                 display: block !important;
             }
-            .segmented-control {
+            .segmented-control, .source-toggle-container {
                 display: none !important;
             }
         }
@@ -143,7 +155,7 @@
 
             <!-- Customer Details Panel (Light Theme Highlight - Slimmer) -->
             <div class="bg-slate-50/80 border-b border-slate-100 p-4 sm:p-5 md:px-10">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
                     <div>
                         <div class="flex flex-col">
                             <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Customer Name</label>
@@ -156,6 +168,25 @@
                             <input type="text" id="phoneNumber" placeholder="+91 00000 00000" oninput="this.value = this.value.toUpperCase()" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full focus:bg-white placeholder-slate-400 font-semibold text-xs sm:text-sm shadow-sm">
                         </div>
                     </div>
+                    <div>
+                        <div class="flex flex-col">
+                            <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Location</label>
+                            <input type="text" id="customerLocation" placeholder="ENTER CITY / AREA" oninput="this.value = this.value.toUpperCase()" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full focus:bg-white placeholder-slate-400 font-semibold text-xs sm:text-sm shadow-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex flex-col">
+                            <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Occasion</label>
+                            <select id="customerOccasion" class="bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full focus:bg-white font-semibold text-xs sm:text-sm shadow-sm">
+                                <option value="" disabled selected>SELECT OCCASION</option>
+                                <option value="Formal Wear">FORMAL WEAR</option>
+                                <option value="Wedding">WEDDING</option>
+                                <option value="Event">EVENT</option>
+                                <option value="Festive">FESTIVE</option>
+                                <option value="Regular Wear">REGULAR WEAR</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -166,9 +197,9 @@
                     <table class="w-full text-left border-collapse table-fixed min-w-[950px] lg:min-w-0">
                         <thead>
                             <tr class="text-[9px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 whitespace-nowrap bg-slate-50/50">
-                                <th class="py-3 px-1.5 w-[6%] text-center">S.No</th>
-                                <th class="py-3 px-1.5 w-[18%]">Product Type</th>
-                                <th class="py-3 px-1.5 w-[11%]">Fabric Code</th>
+                                <th class="py-3 px-1.5 w-[7%] text-center">S.No</th>
+                                <th class="py-3 px-1.5 w-[19%]">Product Type</th>
+                                <th class="py-3 px-1.5 w-[10%]">Fabric Code</th>
                                 <th class="py-3 px-1.5 w-[9%] text-right">Price / mtr</th>
                                 <th class="py-3 px-1.5 w-[9%] text-right">Consumption</th>
                                 <th class="py-3 px-3 w-[12%] text-right bg-slate-50 rounded-t-xl">
@@ -180,7 +211,7 @@
                                     Garment Total
                                     <span class="header-formula italic text-indigo-300">(Fabric + Tailor)</span>
                                 </th>
-                                <th class="py-3 px-1.5 w-[12%] text-center">Fabric Option</th>
+                                <th class="py-3 px-1.5 w-[11%] text-center">Fabric Option</th>
                                 <th class="py-3 px-1.5 w-[3%] text-center action-col no-print"></th>
                             </tr>
                         </thead>
@@ -190,10 +221,17 @@
                     </table>
                 </div>
 
-                <div class="no-print mt-5 flex justify-between items-center">
+                <div class="no-print mt-5 flex items-center gap-3">
                     <button onclick="addRow()" class="flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition font-black text-[10px] uppercase tracking-widest">
                         <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
                         Add New Item
+                    </button>
+                    <!-- Copy Above Button positioned next to Add New Item -->
+                    <button id="copyAboveBtn" onclick="copyAboveRow()" class="flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-xl transition font-black text-[10px] uppercase tracking-widest shadow-sm">
+                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                        </svg>
+                        Copy Above
                     </button>
                 </div>
 
@@ -220,12 +258,13 @@
             </div>
         </div>
         
+        <!-- Modified bottom text according to user request -->
         <div class="no-print mt-10 text-center text-slate-400 text-[10px] font-black uppercase tracking-widest">
-            Generated using Professional Quotation Automation &copy; 2026
+            THIS IS ONLY QUOTATION NOT BILL
         </div>
     </div>
 
-    <!-- Custom Modal for Clear Confirmation (Replacing browser confirm blocks safely) -->
+    <!-- Custom Modal for Clear Confirmation -->
     <div id="clearConfirmModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
         <div class="bg-white rounded-3xl p-6 max-w-sm w-full mx-4 shadow-2xl transform scale-100 border border-slate-100 transition-all duration-300">
             <h3 class="text-lg font-bold text-slate-900 mb-2">Clear All Data?</h3>
@@ -241,44 +280,48 @@
         const tbody = document.getElementById("quotationTableBody");
         let rowCounter = 0;
 
-        // Structured Product price catalog loaded from image: 6073186569931133395.jpg
+        // Structured Product price catalog loaded from image, now representing BOTH In-Store and OSF Tailoring
         const productPrices = {
-            "Suit Regular": 12000,
-            "Suit 3pc Regular": 14500,
-            "Suit Special Design 2 pc": 14000,
-            "Suit Special Design 3 pc": 16500,
-            "Tuxedo Suit 2 pc": 14000,
-            "Tuxedo Suit 3 pc": 17500,
-            "Suit Full Canvas": 21000,
-            "Hand Stitched Suit 2 pc": 40000,
-            "Hand Stitched Suit 3 pc": 50000,
-            "Coat": 10150,
-            "Coat Special": 12150,
-            "Tuxedo Coat": 12150,
-            "Over Coat": 11500,
-            "Tail Coat": 14000,
-            "Hand Stitched Coat": 30000,
-            "Bundi": 5000,
-            "Sherwani": 12000,
-            "Safari/Bomber/Lounge": 5500,
-            "Shacket Shariana": 5500,
-            "Waistcoat": 2500,
-            "Waistcoat Special": 3500,
-            "Trouser Regular/Cotton/Lounge": 1400,
-            "Trouser Half Lining": 1850,
-            "Trouser Full Lining": 2500,
-            "Trouser Designer": 2500,
-            "Trouser Style Pyjama": 1150,
-            "Shirt": 1000,
-            "Shirt Tuxedo": 2000,
-            "Shirt Special Design": 1500,
-            "Kurta": 1350,
-            "Kurta & Pyjama": 2000,
-            "Kurta Bottom": 1000,
-            "Kurta With Bk & Fr Lining": 3200,
-            "Dhoti": 1850,
-            "Pathani Suit": 2500,
-            "Custom / Other Product": 0
+            "Suit Regular": { store_adult: 12000, store_kids: 7200, osf_adult: 14400, osf_kids: 9000 },
+            "Suit 3pc Regular": { store_adult: 14500, store_kids: 9150, osf_adult: 17500, osf_kids: 11250 },
+            "Suit Special Design 2 pc": { store_adult: 14000, store_kids: 8500, osf_adult: 16500, osf_kids: 10350 },
+            "Suit Special Design 3 pc": { store_adult: 16500, store_kids: 10450, osf_adult: 21000, osf_kids: 12600 },
+            "Tuxedo Suit 2 pc": { store_adult: 14000, store_kids: 8500, osf_adult: 16500, osf_kids: 10350 },
+            "Tuxedo Suit 3 pc": { store_adult: 17500, store_kids: 10450, osf_adult: 21000, osf_kids: 12600 },
+            "Suit Full Canvas": { store_adult: 21000, store_kids: 14500, osf_adult: 23650, osf_kids: 16400 },
+            "Hand Stitched Suit 2 pc": { store_adult: 40000, store_kids: 31500, osf_adult: 44250, osf_kids: 34800 },
+            "Hand Stitched Suit 3 pc": { store_adult: 50000, store_kids: 45000, osf_adult: 55000, osf_kids: 48850 },
+            "Coat": { store_adult: 10150, store_kids: 5800, osf_adult: 12300, osf_kids: 7500 },
+            "Coat Special": { store_adult: 12150, store_kids: 7100, osf_adult: 14400, osf_kids: 8850 },
+            "Tuxedo Coat": { store_adult: 12150, store_kids: 7100, osf_adult: 14400, osf_kids: 8850 },
+            "Over Coat": { store_adult: 11500, store_kids: 8475, osf_adult: 13800, osf_kids: 9400 },
+            "Tail Coat": { store_adult: 14000, store_kids: 11000, osf_adult: 16250, osf_kids: 11850 },
+            "Hand Stitched Coat": { store_adult: 30000, store_kids: 21500, osf_adult: 33500, osf_kids: 23850 },
+            "Bundi": { store_adult: 5000, store_kids: 3750, osf_adult: 5625, osf_kids: 4150 },
+            "Sherwani": { store_adult: 12000, store_kids: 8400, osf_adult: 14100, osf_kids: 9300 },
+            "Safari/Bomber/Lounge": { store_adult: 5500, store_kids: 3900, osf_adult: 7000, osf_kids: 4650 },
+            "Shacket Shariana": { store_adult: 5500, store_kids: 3750, osf_adult: 6875, osf_kids: 4750 },
+            "Waistcoat": { store_adult: 2500, store_kids: 1950, osf_adult: 3100, osf_kids: 2250 },
+            "Waistcoat Special": { store_adult: 3500, store_kids: 2750, osf_adult: 4500, osf_kids: 3500 },
+            "Trouser Regular/Cotton/Lounge": { store_adult: 1400, store_kids: 1078, osf_adult: 1650, osf_kids: 1400 },
+            "Trouser Half Lining": { store_adult: 1850, store_kids: 1400, osf_adult: 2100, osf_kids: 1500 },
+            "Trouser Full Lining": { store_adult: 2500, store_kids: 2000, osf_adult: 2785, osf_kids: 2150 },
+            "Trouser Designer": { store_adult: 2500, store_kids: 2000, osf_adult: 2855, osf_kids: 2150 },
+            "Trouser Style Pyjama": { store_adult: 1150, store_kids: 850, osf_adult: 1450, osf_kids: 1000 },
+            "Shirt": { store_adult: 1000, store_kids: 700, osf_adult: 1150, osf_kids: 800 },
+            "Shirt Tuxedo": { store_adult: 2000, store_kids: 1450, osf_adult: 2300, osf_kids: 1550 },
+            "Shirt Special Design": { store_adult: 1500, store_kids: 1150, osf_adult: 1750, osf_kids: 1250 },
+            "Kurta": { store_adult: 1350, store_kids: 800, osf_adult: 1600, osf_kids: 900 },
+            "Kurta & Pyjama": { store_adult: 2000, store_kids: 1400, osf_adult: 2300, osf_kids: 1600 },
+            "Kurta Bottom": { store_adult: 1000, store_kids: 700, osf_adult: 1150, osf_kids: 800 },
+            "Kurta With Bk & Fr Lining": { store_adult: 3200, store_kids: 2050, osf_adult: 3500, osf_kids: 2100 },
+            "Dhoti": { store_adult: 1850, store_kids: 925, osf_adult: 2100, osf_kids: 1050 },
+            "Pathani Suit": { store_adult: 2500, store_kids: 1450, osf_adult: 2800, osf_kids: 1600 },
+            "Spl Lining": { store_adult: 1500, store_kids: 1000, osf_adult: 1500, osf_kids: 1000 },
+            "Spl Button 2 pc": { store_adult: 1500, store_kids: 1500, osf_adult: 1500, osf_kids: 1500 },
+            "Spl Button 3 pc": { store_adult: 1500, store_kids: 1500, osf_adult: 1500, osf_kids: 1500 },
+            "Spl Superior Button": { store_adult: 2500, store_kids: 2500, osf_adult: 2500, osf_kids: 2500 },
+            "Custom / Other Product": { store_adult: 0, store_kids: 0, osf_adult: 0, osf_kids: 0 }
         };
 
         function setDateTime() {
@@ -302,11 +345,22 @@
             const tr = document.createElement("tr");
             tr.id = `row-${rowCounter}`;
             tr.setAttribute('data-active', 'true');
-            tr.className = "border-b border-slate-50 group hover:bg-slate-50/50 transition-all duration-300";
+            tr.className = "border-b border-slate-50 group hover:bg-slate-50/50 transition-all duration-300 bg-white relative z-10";
             
             tr.innerHTML = `
                 <td class="py-4 px-1.5 text-center text-xs font-black text-slate-300">
                     <div class="flex items-center justify-center gap-1.5">
+                        <!-- Six dots drag-handle (image_dac8e6.png) -->
+                        <div class="drag-handle cursor-grab text-slate-300 hover:text-indigo-600 active:cursor-grabbing p-0.5 no-print" title="Drag to reorder row">
+                            <svg class="w-3.5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="8" cy="4" r="2.5"/>
+                                <circle cx="16" cy="4" r="2.5"/>
+                                <circle cx="8" cy="12" r="2.5"/>
+                                <circle cx="16" cy="12" r="2.5"/>
+                                <circle cx="8" cy="20" r="2.5"/>
+                                <circle cx="16" cy="20" r="2.5"/>
+                            </svg>
+                        </div>
                         <button onclick="toggleRowActive(${rowCounter})" class="toggle-btn text-slate-400 hover:text-indigo-600 transition no-print focus:outline-none" id="toggle-${rowCounter}" title="Toggle Row Visibility & Cost">
                             <svg class="w-4 h-4 text-indigo-600 hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -317,11 +371,35 @@
                     </div>
                 </td>
                 <td class="py-2.5 px-1.5">
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1.5">
                         <select id="select-${rowCounter}" class="productSelect w-full px-2 py-1.5 rounded-lg text-xs font-semibold bg-white h-[38px]" onchange="onProductSelectChange(${rowCounter}, this)">
                             ${generateProductOptions()}
                         </select>
                         <input type="text" id="custom-input-${rowCounter}" placeholder="ENTER PRODUCT NAME" oninput="this.value = this.value.toUpperCase()" class="customProductInput hidden w-full px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase text-indigo-600 bg-indigo-50 border border-indigo-200/50 h-[30px] mt-0.5 placeholder-indigo-300">
+                        
+                        <!-- Fabric Source Toggle (Store vs OSF) & Demographic Toggle (Adult vs Kids) in unified grid -->
+                        <div class="source-toggle-container flex items-center justify-between p-1 bg-slate-50 border border-slate-100 rounded-md gap-1.5">
+                            <div class="inline-flex rounded-md bg-white p-0.5 shadow-sm border border-slate-200/30 w-1/2 justify-between">
+                                <label class="cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="fabricSize-${rowCounter}" value="adult" checked class="sr-only peer" onchange="onSourceChange(${rowCounter})">
+                                    <span class="px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-indigo-600 peer-checked:text-white transition block">Adult</span>
+                                </label>
+                                <label class="cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="fabricSize-${rowCounter}" value="kids" class="sr-only peer" onchange="onSourceChange(${rowCounter})">
+                                    <span class="px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-indigo-600 peer-checked:text-white transition block">Kids</span>
+                                </label>
+                            </div>
+                            <div class="inline-flex rounded-md bg-white p-0.5 shadow-sm border border-slate-200/30 w-1/2 justify-between">
+                                <label class="cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="fabricSource-${rowCounter}" value="store" checked class="sr-only peer" onchange="onSourceChange(${rowCounter})">
+                                    <span class="px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-indigo-600 peer-checked:text-white transition block">Store</span>
+                                </label>
+                                <label class="cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="fabricSource-${rowCounter}" value="osf" class="sr-only peer" onchange="onSourceChange(${rowCounter})">
+                                    <span class="px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider text-slate-400 hover:text-slate-800 peer-checked:bg-indigo-600 peer-checked:text-white transition block">OSF</span>
+                                </label>
+                            </div>
+                        </div>
                     </div>
                 </td>
                 <td class="py-2.5 px-1.5">
@@ -387,7 +465,7 @@
                     </svg>
                 `;
                 row.classList.remove('opacity-40');
-                row.querySelectorAll('input, select, .segmented-control').forEach(el => el.classList.remove('pointer-events-none', 'opacity-50'));
+                row.querySelectorAll('input, select, .segmented-control, .source-toggle-container').forEach(el => el.classList.remove('pointer-events-none', 'opacity-50'));
             } else {
                 btn.innerHTML = `
                     <svg class="w-4 h-4 text-slate-400 hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -395,7 +473,7 @@
                     </svg>
                 `;
                 row.classList.add('opacity-40');
-                row.querySelectorAll('input, select, .segmented-control').forEach(el => el.classList.add('pointer-events-none', 'opacity-50'));
+                row.querySelectorAll('input, select, .segmented-control, .source-toggle-container').forEach(el => el.classList.add('pointer-events-none', 'opacity-50'));
             }
 
             calculateRow(id);
@@ -404,14 +482,7 @@
         // Triggered when dropdown selection changes
         function onProductSelectChange(id, selectElement) {
             const productName = selectElement.value;
-            const defaultCharge = productPrices[productName] || 0;
-            
-            const row = document.getElementById(`row-${id}`);
-            const tailoringInput = row.querySelector(".tailoringCost");
             const customInput = document.getElementById(`custom-input-${id}`);
-            
-            // Set tailoring cost from the price dictionary (empty string if 0, else actual value)
-            tailoringInput.value = defaultCharge > 0 ? defaultCharge : "";
             
             // Handle Custom/Other option display
             if (productName === "Custom / Other Product") {
@@ -422,7 +493,27 @@
                 customInput.value = "";
             }
             
-            // Trigger recalculation
+            onSourceChange(id);
+        }
+
+        // Triggered when Fabric Source or Size Demographic is changed
+        function onSourceChange(id) {
+            const selectElement = document.getElementById(`select-${id}`);
+            const productName = selectElement.value;
+            if (!productName) return;
+
+            const source = document.querySelector(`input[name="fabricSource-${id}"]:checked`)?.value || 'store';
+            const size = document.querySelector(`input[name="fabricSize-${id}"]:checked`)?.value || 'adult';
+            const key = `${source}_${size}`;
+
+            const defaultCharge = (productPrices[productName] && productPrices[productName][key]) || 0;
+            
+            const row = document.getElementById(`row-${id}`);
+            const tailoringInput = row.querySelector(".tailoringCost");
+            
+            // Auto update tailoring input
+            tailoringInput.value = defaultCharge > 0 ? defaultCharge : "";
+            
             calculateRow(id);
         }
 
@@ -488,7 +579,13 @@
             const row = document.getElementById(`row-${id}`);
             row.querySelectorAll('input').forEach(i => {
                 if(i.type === 'radio') {
-                    i.checked = false;
+                    if (i.name.startsWith('fabricSource-') && i.value === 'store') {
+                        i.checked = true;
+                    } else if (i.name.startsWith('fabricSize-') && i.value === 'adult') {
+                        i.checked = true;
+                    } else if (i.name.startsWith('fabricOption-')) {
+                        i.checked = false;
+                    }
                     return;
                 }
                 i.value = '';
@@ -518,7 +615,9 @@
         function hasUnsavedData() {
             const customerName = document.getElementById("customerName").value.trim();
             const phoneNumber = document.getElementById("phoneNumber").value.trim();
-            if (customerName !== "" || phoneNumber !== "") {
+            const customerLocation = document.getElementById("customerLocation").value.trim();
+            const customerOccasion = document.getElementById("customerOccasion").value;
+            if (customerName !== "" || phoneNumber !== "" || customerLocation !== "" || customerOccasion !== "") {
                 return true;
             }
             let hasRowData = false;
@@ -535,6 +634,73 @@
                 }
             });
             return hasRowData;
+        }
+
+        function copyAboveRow() {
+            const rows = document.querySelectorAll("#quotationTableBody tr");
+            if (rows.length === 0) return;
+            const lastRow = rows[rows.length - 1];
+            
+            // Extract data from the last row
+            const selectVal = lastRow.querySelector(".productSelect").value;
+            const customProductInputVal = lastRow.querySelector(".customProductInput")?.value || "";
+            const lastRowId = lastRow.id.split('-')[1];
+            
+            const sizeVal = lastRow.querySelector(`input[name="fabricSize-${lastRowId}"]:checked`)?.value || "adult";
+            const sourceVal = lastRow.querySelector(`input[name="fabricSource-${lastRowId}"]:checked`)?.value || "store";
+            const tailoringVal = lastRow.querySelector(".tailoringCost").value;
+            const optionVal = lastRow.querySelector(`input[name="fabricOption-${lastRowId}"]:checked`)?.value || "";
+            const isActive = lastRow.getAttribute('data-active') === 'true';
+
+            // Add new row using our native generator
+            addRow();
+            
+            // Reference the newly created row
+            const newRow = tbody.lastElementChild;
+            const newRowId = newRow.id.split('-')[1];
+            
+            // Populate Product Selection
+            const newSelect = newRow.querySelector(".productSelect");
+            newSelect.value = selectVal;
+            
+            // Handle custom inputs
+            const newCustomInput = newRow.querySelector(".customProductInput");
+            if (selectVal === "Custom / Other Product") {
+                newCustomInput.classList.remove('hidden');
+                newCustomInput.value = customProductInputVal;
+            } else {
+                newCustomInput.classList.add('hidden');
+                newCustomInput.value = "";
+            }
+
+            // Populate Size Demographic (Adult / Kids)
+            const newSizeInput = newRow.querySelector(`input[name="fabricSize-${newRowId}"][value="${sizeVal}"]`);
+            if (newSizeInput) newSizeInput.checked = true;
+
+            // Populate Fabric Source (Store / OSF)
+            const newSourceInput = newRow.querySelector(`input[name="fabricSource-${newRowId}"][value="${sourceVal}"]`);
+            if (newSourceInput) newSourceInput.checked = true;
+
+            // Copy over the Tailoring Rate
+            newRow.querySelector(".tailoringCost").value = tailoringVal;
+
+            // Copy over Fabric Option Style settings
+            if (optionVal) {
+                const newOptionInput = newRow.querySelector(`input[name="fabricOption-${newRowId}"][value="${optionVal}"]`);
+                if (newOptionInput) {
+                    newOptionInput.checked = true;
+                    updateFabricStyle(newRowId, optionVal);
+                }
+            }
+
+            // Copy over Eye Toggle Active State
+            if (!isActive) {
+                toggleRowActive(newRowId);
+            }
+
+            // Keep Fabric Code, Price / mtr, and Consumption empty as requested
+
+            calculateRow(newRowId);
         }
 
         // Standard browser system warning for unsaved state (Refresh prevention lock)
@@ -561,6 +727,8 @@
         function confirmClearAll() {
             document.getElementById("customerName").value = "";
             document.getElementById("phoneNumber").value = "";
+            document.getElementById("customerLocation").value = "";
+            document.getElementById("customerOccasion").selectedIndex = 0;
             tbody.innerHTML = "";
             rowCounter = 0;
             addRow();
@@ -627,7 +795,25 @@
                             phoneNumberInp.parentNode.replaceChild(wrapper, phoneNumberInp);
                         }
 
-                        // Convert table select dropdowns into neat flat divs
+                        const customerLocationInp = clonedDoc.getElementById('customerLocation');
+                        if (customerLocationInp) {
+                            const val = customerLocationInp.value || '';
+                            const wrapper = clonedDoc.createElement('div');
+                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 w-full font-semibold text-sm shadow-sm min-h-[46px] flex items-center";
+                            wrapper.innerText = val || 'N/A';
+                            customerLocationInp.parentNode.replaceChild(wrapper, customerLocationInp);
+                        }
+
+                        const customerOccasionSel = clonedDoc.getElementById('customerOccasion');
+                        if (customerOccasionSel) {
+                            const selectedVal = customerOccasionSel.options[customerOccasionSel.selectedIndex]?.text || '';
+                            const wrapper = clonedDoc.createElement('div');
+                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 w-full font-semibold text-sm shadow-sm min-h-[46px] flex items-center";
+                            wrapper.innerText = (selectedVal === 'SELECT OCCASION') ? 'N/A' : selectedVal.toUpperCase();
+                            customerOccasionSel.parentNode.replaceChild(wrapper, customerOccasionSel);
+                        }
+
+                        // Convert table select dropdowns into neat flat divs and append the (STORE/OSF) marker cleanly
                         clonedDoc.querySelectorAll('.productSelect').forEach(sel => {
                             const rowEl = sel.closest('tr');
                             const isRowActive = rowEl ? rowEl.getAttribute('data-active') === 'true' : true;
@@ -640,13 +826,20 @@
                             if (!isRowActive) {
                                 wrapper.innerText = '';
                             } else {
+                                const rowId = rowEl.id.split('-').pop();
+                                const sourceRadio = clonedDoc.querySelector(`input[name="fabricSource-${rowId}"]:checked`);
+                                const sizeRadio = clonedDoc.querySelector(`input[name="fabricSize-${rowId}"]:checked`);
+                                
+                                const sourceText = sourceRadio ? sourceRadio.value.toUpperCase() : 'STORE';
+                                const sizeText = sizeRadio ? sizeRadio.value.toUpperCase() : 'ADULT';
+                                const suffix = ` (${sourceText} - ${sizeText})`;
+                                
                                 if (sel.value === "Custom / Other Product") {
-                                    const rowId = rowEl.id.split('-').pop();
                                     const customInp = clonedDoc.getElementById(`custom-input-${rowId}`);
                                     const customVal = customInp ? customInp.value.trim() : "";
-                                    wrapper.innerText = customVal ? `${customVal} (CUSTOM)` : 'CUSTOM PRODUCT';
+                                    wrapper.innerText = (customVal ? customVal : 'CUSTOM PRODUCT') + suffix;
                                 } else {
-                                    wrapper.innerText = (selectedVal === 'Select Product') ? '' : selectedVal;
+                                    wrapper.innerText = (selectedVal === 'Select Product') ? '' : (selectedVal + suffix);
                                 }
                             }
                             parent.replaceChild(wrapper, sel);
@@ -690,7 +883,7 @@
                             parent.replaceChild(wrapper, inp);
                         });
 
-                        // Convert active segmented controls into clean flat labels
+                        // Convert all active segmented controls into clean flat labels
                         clonedDoc.querySelectorAll('[id^="print-style-"]').forEach((printBadge) => {
                             const rowId = printBadge.id.split('-').pop();
                             const clonedRow = clonedDoc.getElementById(`row-${rowId}`);
@@ -711,8 +904,9 @@
                             }
                         });
 
-                        // Strip radio controllers in screenshot
+                        // Strip radio controllers and source selection wrappers in screenshot
                         clonedDoc.querySelectorAll('.segmented-control').forEach(s => s.style.setProperty('display', 'none', 'important'));
+                        clonedDoc.querySelectorAll('.source-toggle-container').forEach(s => s.style.setProperty('display', 'none', 'important'));
                     }
                 });
 
@@ -737,6 +931,17 @@
             addRow();
             setDateTime();
             setInterval(setDateTime, 1000);
+            
+            // Initialize SortableJS for smooth, touch-friendly drag-and-drop
+            Sortable.create(tbody, {
+                handle: '.drag-handle', // Only drag when clicking the 6-dots icon
+                animation: 150, // Smooth sliding animation
+                ghostClass: 'opacity-50', // Visual feedback for the grabbed row
+                onEnd: function () {
+                    // Update S.No automatically after reordering
+                    updateSerialNumbers();
+                }
+            });
         };
     </script>
 </body>

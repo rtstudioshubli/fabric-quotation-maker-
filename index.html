@@ -349,7 +349,7 @@
             let options = '<option value="" disabled selected>Select Product</option>';
             
             // 1. Highlight popular common sold items at the top with a distinct light-grey layout
-            options += '<optgroup label="POPULAR SOLD ITEMS" style="background-color: #e2e8f0; font-weight: bold; color: #1e293b;">';
+            options += '<optgroup label="RECENTS" style="background-color: #e2e8f0; font-weight: bold; color: #1e293b;">';
             for (const item of popularItems) {
                 options += `<option value="${item}" style="background-color: #f1f5f9; font-weight: bold; color: #0f172a;">${item.toUpperCase()}</option>`;
             }

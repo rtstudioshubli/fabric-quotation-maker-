@@ -53,12 +53,13 @@
             appearance: none;
         }
 
+        /* Updated header formula styling: darker and larger */
         .header-formula {
-            font-size: 0.6rem;
-            color: #94a3b8;
+            font-size: 0.7rem;
+            color: #475569;
             display: block;
             text-transform: none;
-            font-weight: 500;
+            font-weight: 600;
             margin-top: 2px;
         }
 
@@ -190,29 +191,30 @@
                 </div>
             </div>
 
-            <!-- Table Block (Compact & Fitted Horizontally) -->
+            <!-- Table Block (Compact & Fitted Horizontally with Darker, 1 point larger table headers) -->
             <div class="p-3 sm:p-5 md:p-8">
                 <div class="overflow-x-auto rounded-xl border border-slate-100">
-                    <!-- Adjusted Table layout to fixed widths to prevent scrolling and handle columns safely -->
                     <table class="w-full text-left border-collapse table-fixed min-w-[950px] lg:min-w-0">
                         <thead>
-                            <tr class="text-[9px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 whitespace-nowrap bg-slate-50/50">
-                                <th class="py-3 px-1.5 w-[7%] text-center">S.No</th>
-                                <th class="py-3 px-1.5 w-[19%]">Product Type</th>
-                                <th class="py-3 px-1.5 w-[10%]">Fabric Code</th>
-                                <th class="py-3 px-1.5 w-[9%] text-right">Price / mtr</th>
-                                <th class="py-3 px-1.5 w-[9%] text-right">Consumption</th>
-                                <th class="py-3 px-3 w-[12%] text-right bg-slate-50 rounded-t-xl">
+                            <!-- Made row text size text-[10px] (1pt larger than previous 9px) and darkened color to deep high-contrast text-slate-800 -->
+                            <!-- Reallocated column widths to tighten up space and close the visual gaps symmetrically -->
+                            <tr class="text-[10px] font-black text-slate-800 uppercase tracking-widest border-b border-slate-200 whitespace-nowrap bg-slate-100/75">
+                                <th class="py-3.5 px-1.5 w-[6%] text-center">S.No</th>
+                                <th class="py-3.5 px-1.5 w-[22%]">Product Type</th>
+                                <th class="py-3.5 px-1.5 w-[10%]">Fabric Code</th>
+                                <th class="py-3.5 px-1.5 w-[10%] text-right">Price / mtr</th>
+                                <th class="py-3.5 px-1.5 w-[9%] text-right">Consumption</th>
+                                <th class="py-3.5 px-2 w-[10%] text-right bg-slate-100 rounded-t-xl">
                                     Fabric Total
-                                    <span class="header-formula italic">(Price × Cons.)</span>
+                                    <span class="header-formula italic text-slate-600">(Price × Cons.)</span>
                                 </th>
-                                <th class="py-3 px-1.5 w-[11%] text-right">Tailoring</th>
-                                <th class="py-3 px-3 w-[12%] text-right bg-indigo-50/30 rounded-t-xl">
+                                <th class="py-3.5 px-1.5 w-[10%] text-right">Tailoring</th>
+                                <th class="py-3.5 px-2 w-[11%] text-right bg-indigo-50 rounded-t-xl">
                                     Garment Total
-                                    <span class="header-formula italic text-indigo-300">(Fabric + Tailor)</span>
+                                    <span class="header-formula italic text-indigo-700">(Fabric + Tailor)</span>
                                 </th>
-                                <th class="py-3 px-1.5 w-[11%] text-center">Fabric Option</th>
-                                <th class="py-3 px-1.5 w-[3%] text-center action-col no-print"></th>
+                                <th class="py-3.5 px-1.5 w-[10%] text-center">Fabric Option</th>
+                                <th class="py-3.5 px-1.5 w-[3%] text-center action-col no-print"></th>
                             </tr>
                         </thead>
                         <tbody id="quotationTableBody">
@@ -229,7 +231,7 @@
                     <!-- Copy Above Button positioned next to Add New Item -->
                     <button id="copyAboveBtn" onclick="copyAboveRow()" class="flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-xl transition font-black text-[10px] uppercase tracking-widest shadow-sm">
                         <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
                         </svg>
                         Copy Above
                     </button>
@@ -281,6 +283,7 @@
         let rowCounter = 0;
 
         // Structured Product price catalog loaded from image, now representing BOTH In-Store and OSF Tailoring
+        // Included all demographics (Adults & Kids) and fabric sources (Store & OSF) from the verified chart
         const productPrices = {
             "Suit Regular": { store_adult: 12000, store_kids: 7200, osf_adult: 14400, osf_kids: 9000 },
             "Suit 3pc Regular": { store_adult: 14500, store_kids: 9150, osf_adult: 17500, osf_kids: 11250 },
@@ -324,6 +327,16 @@
             "Custom / Other Product": { store_adult: 0, store_kids: 0, osf_adult: 0, osf_kids: 0 }
         };
 
+        // Popular/Most common sold items list requested to be visually highlighted inside dropdown column in light gray
+        const popularItems = [
+            "Suit Regular",
+            "Coat",
+            "Bundi",
+            "Shirt",
+            "Trouser Regular",
+            "Waistcoat"
+        ];
+
         function setDateTime() {
             const now = new Date();
             const date = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -334,9 +347,23 @@
 
         function generateProductOptions() {
             let options = '<option value="" disabled selected>Select Product</option>';
-            for (const item in productPrices) {
-                options += `<option value="${item}">${item}</option>`;
+            
+            // 1. Highlight popular common sold items at the top with a distinct light-grey layout
+            options += '<optgroup label="POPULAR SOLD ITEMS" style="background-color: #e2e8f0; font-weight: bold; color: #1e293b;">';
+            for (const item of popularItems) {
+                options += `<option value="${item}" style="background-color: #f1f5f9; font-weight: bold; color: #0f172a;">${item.toUpperCase()}</option>`;
             }
+            options += '</optgroup>';
+
+            // 2. Listing the full alphabetical catalog
+            options += '<optgroup label="ALL PRODUCTS" style="background-color: #ffffff; color: #64748b; font-weight: 600;">';
+            for (const item in productPrices) {
+                const isPopular = popularItems.includes(item);
+                const styleAttr = isPopular ? 'style="background-color: #f1f5f9; font-weight: bold; color: #0f172a;"' : '';
+                options += `<option value="${item}" ${styleAttr}>${item.toUpperCase()}</option>`;
+            }
+            options += '</optgroup>';
+            
             return options;
         }
 
@@ -406,18 +433,18 @@
                     <input type="text" placeholder="Fabric Code" oninput="this.value = this.value.toUpperCase()" class="w-full px-2 py-1.5 rounded-lg text-xs font-bold uppercase text-slate-600 bg-slate-100 border-transparent h-[38px]">
                 </td>
                 <td class="py-2.5 px-1.5">
-                    <input type="number" step="0.01" placeholder="0.00" class="fabricPrice w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
+                    <input type="number" step="0.01" placeholder="FABRIC PRICE" class="fabricPrice w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
                 </td>
                 <td class="py-2.5 px-1.5">
-                    <input type="number" step="0.01" placeholder="0.00" class="fabricConsumption w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
+                    <input type="number" step="0.01" placeholder="QTY" class="fabricConsumption w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
                 </td>
-                <td class="py-4 px-3 text-right bg-slate-50/30">
+                <td class="py-4 px-2 text-right bg-slate-50/30">
                     <span class="fabricTotal text-xs font-black text-slate-700">₹ 0.00</span>
                 </td>
                 <td class="py-2.5 px-1.5">
                     <input type="number" step="0.01" placeholder="0.00" class="tailoringCost w-full px-2 py-1.5 rounded-lg text-xs font-bold text-right h-[38px]" oninput="calculateRow(${rowCounter})">
                 </td>
-                <td class="py-4 px-3 text-right bg-indigo-50/20">
+                <td class="py-4 px-2 text-right bg-indigo-50/20">
                     <span class="garmentTotal text-xs font-black text-indigo-700">₹ 0.00</span>
                 </td>
                 <td class="py-2.5 px-1.5 text-center whitespace-nowrap">
@@ -479,7 +506,6 @@
             calculateRow(id);
         }
 
-        // Triggered when dropdown selection changes
         function onProductSelectChange(id, selectElement) {
             const productName = selectElement.value;
             const customInput = document.getElementById(`custom-input-${id}`);
@@ -496,7 +522,6 @@
             onSourceChange(id);
         }
 
-        // Triggered when Fabric Source or Size Demographic is changed
         function onSourceChange(id) {
             const selectElement = document.getElementById(`select-${id}`);
             const productName = selectElement.value;
@@ -636,6 +661,40 @@
             return hasRowData;
         }
 
+        // Standard browser system warning for unsaved state (Refresh prevention lock)
+        window.addEventListener('beforeunload', function (e) {
+            if (hasUnsavedData()) {
+                e.preventDefault();
+                e.returnValue = ''; 
+            }
+        });
+
+        // Triggering the custom confirmation modal (replacing browser confirm blocks safely using CSS display: flex/hidden)
+        function clearAllData() {
+            const modal = document.getElementById("clearConfirmModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeClearModal() {
+            const modal = document.getElementById("clearConfirmModal");
+            modal.classList.remove("flex");
+            modal.classList.add("hidden");
+        }
+
+        function confirmClearAll() {
+            document.getElementById("customerName").value = "";
+            document.getElementById("phoneNumber").value = "";
+            document.getElementById("customerLocation").value = "";
+            document.getElementById("customerOccasion").selectedIndex = 0;
+            tbody.innerHTML = "";
+            rowCounter = 0;
+            addRow();
+            addRow();
+            calculateGrandTotals();
+            closeClearModal();
+        }
+
         function copyAboveRow() {
             const rows = document.querySelectorAll("#quotationTableBody tr");
             if (rows.length === 0) return;
@@ -698,43 +757,9 @@
                 toggleRowActive(newRowId);
             }
 
-            // Keep Fabric Code, Price / mtr, and Consumption empty as requested
+            // Keep Fabric Code, Fabric Price, and QTY (Consumption) empty as requested
 
             calculateRow(newRowId);
-        }
-
-        // Standard browser system warning for unsaved state (Refresh prevention lock)
-        window.addEventListener('beforeunload', function (e) {
-            if (hasUnsavedData()) {
-                e.preventDefault();
-                e.returnValue = ''; 
-            }
-        });
-
-        // Triggering the custom confirmation modal (replacing browser confirm blocks safely using CSS display: flex/hidden)
-        function clearAllData() {
-            const modal = document.getElementById("clearConfirmModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeClearModal() {
-            const modal = document.getElementById("clearConfirmModal");
-            modal.classList.remove("flex");
-            modal.classList.add("hidden");
-        }
-
-        function confirmClearAll() {
-            document.getElementById("customerName").value = "";
-            document.getElementById("phoneNumber").value = "";
-            document.getElementById("customerLocation").value = "";
-            document.getElementById("customerOccasion").selectedIndex = 0;
-            tbody.innerHTML = "";
-            rowCounter = 0;
-            addRow();
-            addRow();
-            calculateGrandTotals();
-            closeClearModal();
         }
 
         async function exportAsImage() {
@@ -776,13 +801,13 @@
                         const clonedNoPrints = clonedDoc.querySelectorAll('.no-print');
                         clonedNoPrints.forEach(el => el.style.setProperty('display', 'none', 'important'));
 
-                        // Capture customer details inputs and replace them with flat divs to prevent html2canvas input clipping
+                        // Capture customer details inputs and replace them with flat divs (matching exact h-10 layouts from image_770331.jpg)
                         const customerNameInp = clonedDoc.getElementById('customerName');
                         if (customerNameInp) {
                             const val = customerNameInp.value || '';
                             const wrapper = clonedDoc.createElement('div');
-                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 w-full font-semibold text-sm shadow-sm min-h-[46px] flex items-center";
-                            wrapper.innerText = val || 'N/A';
+                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full font-semibold text-xs sm:text-sm shadow-sm flex items-center";
+                            wrapper.innerText = val || '';
                             customerNameInp.parentNode.replaceChild(wrapper, customerNameInp);
                         }
 
@@ -790,8 +815,8 @@
                         if (phoneNumberInp) {
                             const val = phoneNumberInp.value || '';
                             const wrapper = clonedDoc.createElement('div');
-                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 w-full font-semibold text-sm shadow-sm min-h-[46px] flex items-center";
-                            wrapper.innerText = val || 'N/A';
+                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full font-semibold text-xs sm:text-sm shadow-sm flex items-center";
+                            wrapper.innerText = val || '';
                             phoneNumberInp.parentNode.replaceChild(wrapper, phoneNumberInp);
                         }
 
@@ -799,8 +824,8 @@
                         if (customerLocationInp) {
                             const val = customerLocationInp.value || '';
                             const wrapper = clonedDoc.createElement('div');
-                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 w-full font-semibold text-sm shadow-sm min-h-[46px] flex items-center";
-                            wrapper.innerText = val || 'N/A';
+                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full font-semibold text-xs sm:text-sm shadow-sm flex items-center";
+                            wrapper.innerText = val || '';
                             customerLocationInp.parentNode.replaceChild(wrapper, customerLocationInp);
                         }
 
@@ -808,12 +833,12 @@
                         if (customerOccasionSel) {
                             const selectedVal = customerOccasionSel.options[customerOccasionSel.selectedIndex]?.text || '';
                             const wrapper = clonedDoc.createElement('div');
-                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-4 py-3 w-full font-semibold text-sm shadow-sm min-h-[46px] flex items-center";
-                            wrapper.innerText = (selectedVal === 'SELECT OCCASION') ? 'N/A' : selectedVal.toUpperCase();
+                            wrapper.className = "bg-white border border-slate-200 text-slate-900 rounded-xl px-3 h-10 w-full font-semibold text-xs sm:text-sm shadow-sm flex items-center";
+                            wrapper.innerText = (selectedVal === 'SELECT OCCASION') ? '' : selectedVal.toUpperCase();
                             customerOccasionSel.parentNode.replaceChild(wrapper, customerOccasionSel);
                         }
 
-                        // Convert table select dropdowns into neat flat divs and append the (STORE/OSF) marker cleanly
+                        // Convert table select dropdowns into neat flat divs without any source/size text suffix
                         clonedDoc.querySelectorAll('.productSelect').forEach(sel => {
                             const rowEl = sel.closest('tr');
                             const isRowActive = rowEl ? rowEl.getAttribute('data-active') === 'true' : true;
@@ -821,25 +846,18 @@
                             const selectedVal = sel.options[sel.selectedIndex]?.text || '';
                             const parent = sel.parentNode;
                             const wrapper = clonedDoc.createElement('div');
-                            wrapper.className = "w-full px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 min-h-[42px] flex items-center text-slate-900";
+                            wrapper.className = "w-full px-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 h-[38px] flex items-center text-slate-900";
                             
                             if (!isRowActive) {
                                 wrapper.innerText = '';
                             } else {
                                 const rowId = rowEl.id.split('-').pop();
-                                const sourceRadio = clonedDoc.querySelector(`input[name="fabricSource-${rowId}"]:checked`);
-                                const sizeRadio = clonedDoc.querySelector(`input[name="fabricSize-${rowId}"]:checked`);
-                                
-                                const sourceText = sourceRadio ? sourceRadio.value.toUpperCase() : 'STORE';
-                                const sizeText = sizeRadio ? sizeRadio.value.toUpperCase() : 'ADULT';
-                                const suffix = ` (${sourceText} - ${sizeText})`;
-                                
                                 if (sel.value === "Custom / Other Product") {
                                     const customInp = clonedDoc.getElementById(`custom-input-${rowId}`);
                                     const customVal = customInp ? customInp.value.trim() : "";
-                                    wrapper.innerText = (customVal ? customVal : 'CUSTOM PRODUCT') + suffix;
+                                    wrapper.innerText = customVal ? customVal : 'CUSTOM PRODUCT';
                                 } else {
-                                    wrapper.innerText = (selectedVal === 'Select Product') ? '' : (selectedVal + suffix);
+                                    wrapper.innerText = (selectedVal === 'Select Product') ? '' : selectedVal;
                                 }
                             }
                             parent.replaceChild(wrapper, sel);
@@ -878,7 +896,7 @@
                                 }
                             }
 
-                            wrapper.className = `w-full px-3 py-2 rounded-lg text-sm font-bold bg-white border border-slate-200 min-h-[42px] flex items-center text-slate-900 ${alignClass}`;
+                            wrapper.className = `w-full px-2 rounded-lg text-xs font-bold bg-white border border-slate-200 h-[38px] flex items-center text-slate-900 ${alignClass}`;
                             wrapper.innerText = valStr;
                             parent.replaceChild(wrapper, inp);
                         });
@@ -934,7 +952,7 @@
             
             // Initialize SortableJS for smooth, touch-friendly drag-and-drop
             Sortable.create(tbody, {
-                handle: '.drag-handle', // Only drag when clicking the 6-dots icon
+                handle: '.drag-handle', // Only drag when clicking the 6-dots icon (image_dac8e6.png)
                 animation: 150, // Smooth sliding animation
                 ghostClass: 'opacity-50', // Visual feedback for the grabbed row
                 onEnd: function () {

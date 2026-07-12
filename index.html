@@ -6,7 +6,7 @@
     <title>Professional Fabric Quotation System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <!-- Add SortableJS for robust touch-friendly drag and drop -->
+    <!-- Include SortableJS for robust touch-friendly drag and drop -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
@@ -53,7 +53,7 @@
             appearance: none;
         }
 
-        /* Updated header formula styling: darker and larger */
+        /* Updated header formula styling */
         .header-formula {
             font-size: 0.7rem;
             color: #475569;
@@ -78,24 +78,87 @@
             cursor: grabbing;
         }
 
+        /* Premium Print Layout Engineering - Designed to guarantee single-page rendering */
         @media print {
-            body { background: white; padding: 0; }
+            @page {
+                size: A4 portrait;
+                margin: 6mm 8mm 6mm 8mm; /* Reduced margins to prevent A4 paper spillover */
+            }
+            body { 
+                background: white !important; 
+                padding: 0 !important; 
+                margin: 0 !important;
+                color: #000000 !important;
+                font-size: 11px !important;
+            }
             .no-print { display: none !important; }
             .quotation-card {
-                box-shadow: none;
-                border: none;
-                width: 100%;
-                margin: 0;
-                padding: 0;
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
             }
             .action-col { display: none !important; }
-            input, select { border: none !important; padding: 0 !important; background: transparent !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+            
+            /* Compact table spacing for printing */
+            th, td {
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+                padding-left: 4px !important;
+                padding-right: 4px !important;
+                font-size: 10px !important;
+            }
+
+            /* Hide inactive/disabled rows on print completely to save page space */
+            tr[data-active="false"] {
+                display: none !important;
+            }
+
+            /* Format inputs to look flat, elegant, and sharp on paper */
+            input, select { 
+                border: none !important; 
+                padding: 0 !important; 
+                background: transparent !important; 
+                -webkit-appearance: none; 
+                -moz-appearance: none; 
+                appearance: none; 
+                box-shadow: none !important;
+                font-weight: 700 !important;
+                color: #000000 !important;
+                height: auto !important;
+            }
+            select {
+                background-image: none !important;
+                padding-right: 0 !important;
+            }
             .bg-indigo-50\/30, .bg-slate-50\/30, .bg-indigo-50\/20 { background: transparent !important; }
+            
+            /* Enable flat print displays */
             .print-badge {
                 display: block !important;
             }
             .segmented-control, .source-toggle-container {
                 display: none !important;
+            }
+
+            /* Compress vertical space of summary blocks */
+            .mt-8 {
+                margin-top: 14px !important;
+            }
+            .summary-box {
+                padding: 12px !important;
+                border: 1px solid #e2e8f0 !important;
+                background: #f8fafc !important;
+            }
+            .summary-box h3 {
+                font-size: 1.25rem !important;
+            }
+
+            /* Display disclaimer clearly */
+            .print-disclaimer-text {
+                display: block !important;
+                color: #e11d48 !important;
             }
         }
 
@@ -191,22 +254,20 @@
                 </div>
             </div>
 
-            <!-- Table Block (Compact & Fitted Horizontally with Darker, 1 point larger table headers) -->
+            <!-- Table Block (Compact & Fitted Horizontally) -->
             <div class="p-3 sm:p-5 md:p-8">
                 <div class="overflow-x-auto rounded-xl border border-slate-100">
                     <table class="w-full text-left border-collapse table-fixed min-w-[950px] lg:min-w-0">
                         <thead>
-                            <!-- Made row text size text-[10px] (1pt larger than previous 9px) and darkened color to deep high-contrast text-slate-800 -->
-                            <!-- Reallocated column widths to tighten up space and close the visual gaps symmetrically -->
                             <tr class="text-[10px] font-black text-slate-800 uppercase tracking-widest border-b border-slate-200 whitespace-nowrap bg-slate-100/75">
                                 <th class="py-3.5 px-1.5 w-[6%] text-center">S.No</th>
                                 <th class="py-3.5 px-1.5 w-[22%]">Product Type</th>
                                 <th class="py-3.5 px-1.5 w-[10%]">Fabric Code</th>
-                                <th class="py-3.5 px-1.5 w-[10%] text-right">Price / mtr</th>
-                                <th class="py-3.5 px-1.5 w-[9%] text-right">Consumption</th>
+                                <th class="py-3.5 px-1.5 w-[10%] text-right">Fabric Price</th>
+                                <th class="py-3.5 px-1.5 w-[9%] text-right">QTY</th>
                                 <th class="py-3.5 px-2 w-[10%] text-right bg-slate-100 rounded-t-xl">
                                     Fabric Total
-                                    <span class="header-formula italic text-slate-600">(Price × Cons.)</span>
+                                    <span class="header-formula italic text-slate-600">(Price × Qty)</span>
                                 </th>
                                 <th class="py-3.5 px-1.5 w-[10%] text-right">Tailoring</th>
                                 <th class="py-3.5 px-2 w-[11%] text-right bg-indigo-50 rounded-t-xl">
@@ -257,12 +318,12 @@
                         <p class="text-[9px] text-indigo-400 mt-1.5 font-bold italic">Fabric Sum + Tailoring Sum</p>
                     </div>
                 </div>
+
+                <!-- Beautiful Bottom Warning Disclaimer displayed on ONLY printed PDF formats as requested -->
+                <div class="mt-8 pt-4 border-t border-slate-100 text-center text-rose-600 text-[11px] font-black uppercase tracking-widest print-disclaimer-text">
+                    ⚠️ THIS IS ONLY QUOTATION NOT BILL!
+                </div>
             </div>
-        </div>
-        
-        <!-- Modified bottom text according to user request -->
-        <div class="no-print mt-10 text-center text-slate-400 text-[10px] font-black uppercase tracking-widest">
-            THIS IS ONLY QUOTATION NOT BILL
         </div>
     </div>
 
@@ -282,8 +343,8 @@
         const tbody = document.getElementById("quotationTableBody");
         let rowCounter = 0;
 
-        // Structured Product price catalog loaded from image, now representing BOTH In-Store and OSF Tailoring
-        // Included all demographics (Adults & Kids) and fabric sources (Store & OSF) from the verified chart
+        // Structured Product price catalog representing BOTH In-Store and OSF Tailoring
+        // Fully updated with the exact values from WhatsApp Image 2026-07-11 at 12.11.15 PM_2.jpeg
         const productPrices = {
             "Suit Regular": { store_adult: 12000, store_kids: 7200, osf_adult: 14400, osf_kids: 9000 },
             "Suit 3pc Regular": { store_adult: 14500, store_kids: 9150, osf_adult: 17500, osf_kids: 11250 },
@@ -327,7 +388,7 @@
             "Custom / Other Product": { store_adult: 0, store_kids: 0, osf_adult: 0, osf_kids: 0 }
         };
 
-        // Popular/Most common sold items list requested to be visually highlighted inside dropdown column in light gray
+        // Popular/Most common sold items list visually highlighted inside dropdown column
         const popularItems = [
             "Suit Regular",
             "Coat",
@@ -404,7 +465,7 @@
                         </select>
                         <input type="text" id="custom-input-${rowCounter}" placeholder="ENTER PRODUCT NAME" oninput="this.value = this.value.toUpperCase()" class="customProductInput hidden w-full px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase text-indigo-600 bg-indigo-50 border border-indigo-200/50 h-[30px] mt-0.5 placeholder-indigo-300">
                         
-                        <!-- Fabric Source Toggle (Store vs OSF) & Demographic Toggle (Adult vs Kids) in unified grid -->
+                        <!-- Fabric Source Toggle (Store vs OSF) & Demographic Toggle (Adult vs Kids) in unified spacious horizontal block -->
                         <div class="source-toggle-container flex items-center justify-between p-1 bg-slate-50 border border-slate-100 rounded-md gap-1.5">
                             <div class="inline-flex rounded-md bg-white p-0.5 shadow-sm border border-slate-200/30 w-1/2 justify-between">
                                 <label class="cursor-pointer flex-1 text-center">
@@ -475,6 +536,7 @@
             `;
             tbody.appendChild(tr);
             updateSerialNumbers();
+            onSourceChange(rowCounter); // Set default print labels and prices on row creation
         }
 
         function toggleRowActive(id) {
@@ -525,11 +587,12 @@
         function onSourceChange(id) {
             const selectElement = document.getElementById(`select-${id}`);
             const productName = selectElement.value;
-            if (!productName) return;
 
             const source = document.querySelector(`input[name="fabricSource-${id}"]:checked`)?.value || 'store';
             const size = document.querySelector(`input[name="fabricSize-${id}"]:checked`)?.value || 'adult';
             const key = `${source}_${size}`;
+
+            if (!productName) return;
 
             const defaultCharge = (productPrices[productName] && productPrices[productName][key]) || 0;
             
@@ -628,7 +691,8 @@
 
             const printStyle = document.getElementById(`print-style-${id}`);
             if (printStyle) printStyle.innerText = "-";
-            calculateRow(id);
+            
+            onSourceChange(id);
         }
 
         function updateSerialNumbers() {
@@ -758,7 +822,6 @@
             }
 
             // Keep Fabric Code, Fabric Price, and QTY (Consumption) empty as requested
-
             calculateRow(newRowId);
         }
 
@@ -838,7 +901,7 @@
                             customerOccasionSel.parentNode.replaceChild(wrapper, customerOccasionSel);
                         }
 
-                        // Convert table select dropdowns into neat flat divs without any source/size text suffix
+                        // Convert table select dropdowns into neat flat divs WITHOUT any (STORE - OSF) or (ADULT - KIDS) suffixes
                         clonedDoc.querySelectorAll('.productSelect').forEach(sel => {
                             const rowEl = sel.closest('tr');
                             const isRowActive = rowEl ? rowEl.getAttribute('data-active') === 'true' : true;
@@ -950,10 +1013,10 @@
             setDateTime();
             setInterval(setDateTime, 1000);
             
-            // Initialize SortableJS for smooth, touch-friendly drag-and-drop
+            // Initialize SortableJS for smooth, touch-friendly drag-and-drop row reordering
             Sortable.create(tbody, {
                 handle: '.drag-handle', // Only drag when clicking the 6-dots icon (image_dac8e6.png)
-                animation: 150, // Smooth sliding animation
+                animation: 150, // Smooth sliding physics
                 ghostClass: 'opacity-50', // Visual feedback for the grabbed row
                 onEnd: function () {
                     // Update S.No automatically after reordering
